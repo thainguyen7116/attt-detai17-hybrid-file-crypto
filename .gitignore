@@ -1,0 +1,28 @@
+# Python virtual environments & cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Generated sample binaries & temporary test artifacts (regenerate via samples/generate_samples.py)
+samples/*.bin
+samples/*.enc
+samples/*.dec
+samples/*.tmp
+*.tmp
+replay_cache.json
+
+# Private keys generated during local testing (never commit real/test private keys accidentally)
+keys/
+*.pem
+*.key
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
