@@ -28,7 +28,10 @@ attt-detai17-hybrid-file-crypto/
 ├── tests/                      # Bộ test tự động pytest (test_positive.py, test_negative.py)
 ├── benchmarks/                 # Script benchmark, file CSV kết quả gốc và biểu đồ PNG
 ├── samples/                    # Script sinh tệp mẫu cố định (seed=202617) và hashes.txt
-├── docs/                       # Đề cương, bảng chỉ số, tài liệu IEEE, phân công, đặc tả, sơ đồ, Threat Model
+├── logs/                       # Log lỗi chuẩn hóa (app.log, test_negative.log)
+├── docs/                       # Đề cương, bảng chỉ số, tài liệu IEEE, outline, đặc tả, sơ đồ, Threat Model
+│   ├── OUTLINE_HOAN_CHINH_NHOM.md
+│   ├── Outline_HoanChinh_ChiaViec_DeTai17.docx
 │   ├── 01_de_cuong_chi_tiet.md
 │   ├── 02_bang_chi_so_thuc_nghiem.md
 │   ├── 03_tai_lieu_tham_khao_ieee.md
@@ -83,9 +86,10 @@ Remove-Item -Recurse -Force -ErrorAction SilentlyContinue keys, .pytest_cache
 
 ---
 
-## 5. Tài liệu Tuần 1 (Đã soạn sẵn)
+## 5. Tài liệu Tuần 1 & Outline cho cả nhóm (Đã soạn sẵn)
+- **Outline hoàn chỉnh chia việc đọc là làm ngay (Markdown):** [docs/OUTLINE_HOAN_CHINH_NHOM.md](docs/OUTLINE_HOAN_CHINH_NHOM.md)
+- **Outline hoàn chỉnh bản Word để gửi nhóm:** [docs/Outline_HoanChinh_ChiaViec_DeTai17.docx](docs/Outline_HoanChinh_ChiaViec_DeTai17.docx)
 - Đề cương chi tiết: [docs/01_de_cuong_chi_tiet.md](docs/01_de_cuong_chi_tiet.md)
 - Bảng chỉ số thực nghiệm: [docs/02_bang_chi_so_thuc_nghiem.md](docs/02_bang_chi_so_thuc_nghiem.md)
 - Tài liệu tham khảo chuẩn IEEE: [docs/03_tai_lieu_tham_khao_ieee.md](docs/03_tai_lieu_tham_khao_ieee.md)
-- Kế hoạch phân công chi tiết đã chốt sẵn: [docs/04_ke_hoach_phan_cong_chi_tiet.md](docs/04_ke_hoach_phan_cong_chi_tiet.md)
-- Bản Word đầy đủ để nộp đề cương & phát cho nhóm: [docs/DeCuong_va_PhanCong_DeTai17.docx](docs/DeCuong_va_PhanCong_DeTai17.docx)
+- Bản Word Đề cương nộp giảng viên duyệt: [docs/DeCuong_va_PhanCong_DeTai17.docx](docs/DeCuong_va_PhanCong_DeTai17.docx)
