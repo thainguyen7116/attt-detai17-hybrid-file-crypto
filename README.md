@@ -24,19 +24,14 @@
 
 ```text
 attt-detai17-hybrid-file-crypto/
-├── src/                        # Mã nguồn chính (packet, aead, keys, key_exchange, replay, logger, cli)
-├── tests/                      # Bộ test tự động pytest (test_positive.py, test_negative.py)
+├── src/                        # Mã nguồn chính (errors, packet, aead, keys, key_exchange, replay, logger, cli)
+├── tests/                      # Bộ test tự động pytest (conftest, test_positive, test_negative)
 ├── benchmarks/                 # Script benchmark, file CSV kết quả gốc và biểu đồ PNG
 ├── samples/                    # Script sinh tệp mẫu cố định (seed=202617) và hashes.txt
 ├── logs/                       # Log lỗi chuẩn hóa (app.log, test_negative.log)
-├── docs/                       # Đề cương, bảng chỉ số, tài liệu IEEE, outline, đặc tả, sơ đồ, Threat Model
+├── docs/                       # Tài liệu phân công công việc & đặc tả kỹ thuật
 │   ├── OUTLINE_HOAN_CHINH_NHOM.md
-│   ├── Outline_HoanChinh_ChiaViec_DeTai17.docx
-│   ├── 01_de_cuong_chi_tiet.md
-│   ├── 02_bang_chi_so_thuc_nghiem.md
-│   ├── 03_tai_lieu_tham_khao_ieee.md
-│   ├── 04_ke_hoach_phan_cong_chi_tiet.md
-│   └── DeCuong_va_PhanCong_DeTai17.docx
+│   └── Outline_HoanChinh_ChiaViec_DeTai17.docx
 ├── requirements.txt            # Danh sách phiên bản thư viện cố định
 ├── .gitignore
 └── README.md
@@ -61,23 +56,21 @@ python samples/generate_samples.py
 ```
 Lệnh trên tạo 6 tệp mẫu giả lập (`1 KB`, `100 KB`, `1 MB`, `10 MB`, `50 MB`, `100 MB`) trong thư mục `samples/` và xuất bảng đối chiếu `samples/hashes.txt`.
 
-### Bước 3: Chạy kiểm thử & CLI (sẽ hoàn thiện từ Tuần 3–4)
+### Bước 3: Chạy kiểm thử & CLI (hoàn thiện ở Tuần 3–4)
 ```powershell
 # Chạy toàn bộ test dương & âm
 pytest -v
 
-# Lệnh CLI dự kiến (Tuần 4)
+# 4 lệnh CLI chuẩn
 python -m src.cli keygen --user alice --out keys/
 python -m src.cli fingerprint --pub keys/alice_x25519_pub.pem
-python -m src.cli encrypt --mode x25519 --in samples/sample_1MB.bin --out samples/sample_1MB.hfc ...
-python -m src.cli decrypt --in samples/sample_1MB.hfc --out samples/sample_1MB.dec ...
+python -m src.cli encrypt --mode x25519 --sender alice --sender-sign-key keys/alice_ed25519_priv.pem --recipients bob:keys/bob_x25519_pub.pem --in samples/sample_1MB.bin --out samples/sample_1MB.hfc
+python -m src.cli decrypt --recipient bob --priv-key keys/bob_x25519_priv.pem --sender-verify-key keys/alice_ed25519_pub.pem --in samples/sample_1MB.hfc --out samples/sample_1MB.dec
 ```
 
 ---
 
 ## 4. Quy trình hoàn nguyên / dọn dẹp môi trường (Cleanup / Rollback)
-
-Để đưa thư mục làm việc về trạng thái sạch ban đầu (xóa toàn bộ khóa thử nghiệm, tệp mẫu nhị phân, file mã hóa tạm và cache chống phát lại):
 
 ```powershell
 Remove-Item -Force -ErrorAction SilentlyContinue samples\*.bin, samples\*.hfc, samples\*.dec, samples\*.tmp, replay_cache.json
@@ -86,10 +79,6 @@ Remove-Item -Recurse -Force -ErrorAction SilentlyContinue keys, .pytest_cache
 
 ---
 
-## 5. Tài liệu Tuần 1 & Outline cho cả nhóm (Đã soạn sẵn)
-- **Outline hoàn chỉnh chia việc đọc là làm ngay (Markdown):** [docs/OUTLINE_HOAN_CHINH_NHOM.md](docs/OUTLINE_HOAN_CHINH_NHOM.md)
-- **Outline hoàn chỉnh bản Word để gửi nhóm:** [docs/Outline_HoanChinh_ChiaViec_DeTai17.docx](docs/Outline_HoanChinh_ChiaViec_DeTai17.docx)
-- Đề cương chi tiết: [docs/01_de_cuong_chi_tiet.md](docs/01_de_cuong_chi_tiet.md)
-- Bảng chỉ số thực nghiệm: [docs/02_bang_chi_so_thuc_nghiem.md](docs/02_bang_chi_so_thuc_nghiem.md)
-- Tài liệu tham khảo chuẩn IEEE: [docs/03_tai_lieu_tham_khao_ieee.md](docs/03_tai_lieu_tham_khao_ieee.md)
-- Bản Word Đề cương nộp giảng viên duyệt: [docs/DeCuong_va_PhanCong_DeTai17.docx](docs/DeCuong_va_PhanCong_DeTai17.docx)
+## 5. Tài liệu phân chia công việc (Bản mới nhất)
+- **Đọc trực tiếp trên GitHub:** [docs/OUTLINE_HOAN_CHINH_NHOM.md](docs/OUTLINE_HOAN_CHINH_NHOM.md)
+- **Tải bản Word gửi nhóm:** [docs/Outline_HoanChinh_ChiaViec_DeTai17.docx](docs/Outline_HoanChinh_ChiaViec_DeTai17.docx)
