@@ -31,7 +31,8 @@ attt-detai17-hybrid-file-crypto/
 ├── logs/                       # Log lỗi chuẩn hóa (app.log, test_negative.log)
 ├── docs/                       # Tài liệu phân công công việc & đặc tả kỹ thuật
 │   ├── OUTLINE_HOAN_CHINH_NHOM.md
-│   └── Outline_HoanChinh_ChiaViec_DeTai17.docx
+│   ├── Outline_HoanChinh_ChiaViec_DeTai17.docx
+│   └── packet_spec.md
 ├── requirements.txt            # Danh sách phiên bản thư viện cố định
 ├── .gitignore
 └── README.md
