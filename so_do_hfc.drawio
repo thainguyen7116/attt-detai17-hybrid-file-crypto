@@ -1,0 +1,460 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Sơ đồ tuần tự" id="seq">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="seq-1" value="GỬI (encrypt)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8F4FD;strokeColor=#6C8EBF;verticalAlign=top;align=left;spacingLeft=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="120" width="1650" height="670" as="geometry" />
+        </mxCell>
+        <mxCell id="seq-2" value="NHẬN (decrypt): lỗi ở bước nào dừng ngay ở bước đó" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EBF7EC;strokeColor=#82B366;verticalAlign=top;align=left;spacingLeft=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="840" width="1650" height="690" as="geometry" />
+        </mxCell>
+        <mxCell id="seq-3" value="Người gửi" style="shape=umlLifeline;participant=umlActor;verticalAlign=top;spacingTop=38;labelBackgroundColor=#ffffff;perimeter=lifelinePerimeter;html=1;container=0;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;" vertex="1" parent="1">
+          <mxGeometry x="80.0" y="40" width="40" height="1520" as="geometry" />
+        </mxCell>
+        <mxCell id="seq-4" value="cli.py" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=60;" vertex="1" parent="1">
+          <mxGeometry x="315.0" y="40" width="150" height="1520" as="geometry" />
+        </mxCell>
+        <mxCell id="seq-5" value="key_exchange.py" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=60;" vertex="1" parent="1">
+          <mxGeometry x="625.0" y="40" width="150" height="1520" as="geometry" />
+        </mxCell>
+        <mxCell id="seq-6" value="packet.py" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=60;" vertex="1" parent="1">
+          <mxGeometry x="885.0" y="40" width="150" height="1520" as="geometry" />
+        </mxCell>
+        <mxCell id="seq-7" value="aead.py" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=60;" vertex="1" parent="1">
+          <mxGeometry x="1105.0" y="40" width="150" height="1520" as="geometry" />
+        </mxCell>
+        <mxCell id="seq-8" value="replay.py" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=60;" vertex="1" parent="1">
+          <mxGeometry x="1315.0" y="40" width="150" height="1520" as="geometry" />
+        </mxCell>
+        <mxCell id="seq-9" value="Người nhận" style="shape=umlLifeline;participant=umlActor;verticalAlign=top;spacingTop=38;labelBackgroundColor=#ffffff;perimeter=lifelinePerimeter;html=1;container=0;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;" vertex="1" parent="1">
+          <mxGeometry x="1570.0" y="40" width="40" height="1520" as="geometry" />
+        </mxCell>
+        <mxCell id="seq-10" value="1. encrypt: file, mode, khóa ký, khóa công khai" style="html=1;rounded=0;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.0888;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.0888;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-3" target="seq-4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="100" y="175" as="sourcePoint" />
+            <mxPoint x="390" y="175" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-11" value="2. generate_dek(), generate_nonce()" style="html=1;rounded=0;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.1151;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.1151;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-4" target="seq-7">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="215" as="sourcePoint" />
+            <mxPoint x="1180" y="215" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-12" value="3. DEK 32 byte, file_nonce 12 byte" style="html=1;rounded=0;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.1382;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.1382;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-7" target="seq-4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1180" y="250" as="sourcePoint" />
+            <mxPoint x="390" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-13" value="Sinh msg_id (UUIDv4), timestamp" style="shape=note;size=10;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="275.0" y="265" width="230" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="seq-14" value="4. wrap_dek_x25519() / wrap_dek_rsa()" style="html=1;rounded=0;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.1941;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.1941;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-4" target="seq-5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="335" as="sourcePoint" />
+            <mxPoint x="700" y="335" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-15" value="5. recipients[], eph_pub (X25519)" style="html=1;rounded=0;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.2171;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.2171;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-5" target="seq-4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="700" y="370" as="sourcePoint" />
+            <mxPoint x="390" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-16" value="6. build_header_bytes()" style="html=1;rounded=0;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.2434;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.2434;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-4" target="seq-6">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="410" as="sourcePoint" />
+            <mxPoint x="960" y="410" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-17" value="7. header_bytes = 12 byte đầu + Header JSON" style="html=1;rounded=0;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.2664;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.2664;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-6" target="seq-4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="960" y="445" as="sourcePoint" />
+            <mxPoint x="390" y="445" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-18" value="8. encrypt_payload(DEK, nonce, plaintext, aad=header_bytes)" style="html=1;rounded=0;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.2928;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.2928;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-4" target="seq-7">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="485" as="sourcePoint" />
+            <mxPoint x="1180" y="485" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-19" value="9. ciphertext, tag" style="html=1;rounded=0;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.3158;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.3158;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-7" target="seq-4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1180" y="520" as="sourcePoint" />
+            <mxPoint x="390" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-20" value="10. sign_packet(header_bytes, ciphertext, tag)" style="html=1;rounded=0;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.3421;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.3421;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-4" target="seq-5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="560" as="sourcePoint" />
+            <mxPoint x="700" y="560" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-21" value="Ed25519 ký SHA-256(header_bytes + ciphertext + tag)" style="shape=note;size=10;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="530.0" y="575" width="340" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="seq-22" value="11. signature 64 byte" style="html=1;rounded=0;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.398;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.398;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-5" target="seq-4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="700" y="645" as="sourcePoint" />
+            <mxPoint x="390" y="645" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-23" value="12. pack_packet()" style="html=1;rounded=0;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.4243;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.4243;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-4" target="seq-6">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="685" as="sourcePoint" />
+            <mxPoint x="960" y="685" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-24" value="13. nội dung file .hfc" style="html=1;rounded=0;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.4474;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.4474;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-6" target="seq-4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="960" y="720" as="sourcePoint" />
+            <mxPoint x="390" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-25" value="14. file .hfc" style="html=1;rounded=0;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.4737;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.4737;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-4" target="seq-3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="760" as="sourcePoint" />
+            <mxPoint x="100" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-26" value="15. Gửi file .hfc qua kênh không tin cậy" style="html=1;rounded=0;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.5132;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.5132;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-3" target="seq-9">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="100" y="820" as="sourcePoint" />
+            <mxPoint x="1590" y="820" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-27" value="16. decrypt: file .hfc, khóa riêng, khóa xác minh" style="html=1;rounded=0;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.5625;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.5625;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-9" target="seq-4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1590" y="895" as="sourcePoint" />
+            <mxPoint x="390" y="895" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-28" value="17. (1) unpack_packet()" style="html=1;rounded=0;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.5888;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.5888;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-4" target="seq-6">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="935" as="sourcePoint" />
+            <mxPoint x="960" y="935" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-29" value="18. header, ciphertext, tag, signature" style="html=1;rounded=0;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.6118;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.6118;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-6" target="seq-4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="960" y="970" as="sourcePoint" />
+            <mxPoint x="390" y="970" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-30" value="19. (2) verify_packet()" style="html=1;rounded=0;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.6382;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.6382;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-4" target="seq-5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="1010" as="sourcePoint" />
+            <mxPoint x="700" y="1010" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-31" value="20. chữ ký hợp lệ" style="html=1;rounded=0;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.6612;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.6612;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-5" target="seq-4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="700" y="1045" as="sourcePoint" />
+            <mxPoint x="390" y="1045" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-32" value="21. (3) is_replayed(sender_id, msg_id)" style="html=1;rounded=0;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.6875;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.6875;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-4" target="seq-8">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="1085" as="sourcePoint" />
+            <mxPoint x="1390" y="1085" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-33" value="22. chưa từng nhận" style="html=1;rounded=0;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.7105;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.7105;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-8" target="seq-4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1390" y="1120" as="sourcePoint" />
+            <mxPoint x="390" y="1120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-34" value="(4) Tìm rec_id trong recipients" style="shape=note;size=10;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="275.0" y="1135" width="230" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="seq-35" value="23. unwrap_dek_x25519() / unwrap_dek_rsa()" style="html=1;rounded=0;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.7664;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.7664;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-4" target="seq-5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="1205" as="sourcePoint" />
+            <mxPoint x="700" y="1205" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-36" value="24. DEK" style="html=1;rounded=0;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.7895;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.7895;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-5" target="seq-4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="700" y="1240" as="sourcePoint" />
+            <mxPoint x="390" y="1240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-37" value="25. (5) decrypt_payload(DEK, nonce, ciphertext, tag, aad)" style="html=1;rounded=0;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.8158;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.8158;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-4" target="seq-7">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="1280" as="sourcePoint" />
+            <mxPoint x="1180" y="1280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-38" value="26. plaintext" style="html=1;rounded=0;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.8388;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.8388;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-7" target="seq-4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1180" y="1315" as="sourcePoint" />
+            <mxPoint x="390" y="1315" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-39" value="(6) Ghi out.tmp rồi đổi tên thành out" style="shape=note;size=10;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="265.0" y="1335" width="250" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="seq-40" value="27. record(sender_id, msg_id)" style="html=1;rounded=0;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.9079;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.9079;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-4" target="seq-8">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="1420" as="sourcePoint" />
+            <mxPoint x="1390" y="1420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="seq-41" value="28. file gốc" style="html=1;rounded=0;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;fontSize=12;exitX=0.5;exitY=0.9408;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.9408;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="seq-4" target="seq-9">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="1470" as="sourcePoint" />
+            <mxPoint x="1590" y="1470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Máy trạng thái" id="sm">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1240" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sm-1" value="" style="ellipse;html=1;shape=startState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="175.0" y="25" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-2" value="(1) Kiểm tra cấu trúc gói" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="60" y="90" width="260" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-3" value="(2) Xác minh chữ ký Ed25519" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="60" y="340" width="260" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-4" value="(3) Kiểm tra phát lại" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="60" y="440" width="260" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-5" value="(4a) Tìm người nhận" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="60" y="540" width="260" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-6" value="(4b) Mở khóa DEK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="60" y="640" width="260" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-7" value="(5) Giải mã AES-256-GCM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="60" y="740" width="260" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-8" value="(6) Ghi .tmp, đổi tên, lưu msg_id" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="60" y="840" width="260" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-9" value="Đối chiếu SHA-256 (khi kiểm thử)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="60" y="940" width="260" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-10" value="ERR_TRUNCATED_PACKET" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="620" y="105" width="260" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-11" value="ERR_INVALID_FORMAT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="620" y="165" width="260" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-12" value="ERR_UNSUPPORTED_VERSION" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="620" y="225" width="260" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-13" value="ERR_SIGNATURE_INVALID" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="620" y="345" width="260" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-14" value="ERR_REPLAY_DETECTED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="620" y="445" width="260" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-15" value="ERR_RECIPIENT_NOT_FOUND" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="620" y="545" width="260" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-16" value="ERR_WRONG_KEY" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="620" y="645" width="260" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-17" value="ERR_AUTH_TAG_OR_AAD" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="620" y="745" width="260" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-18" value="ERR_HASH_MISMATCH" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="620" y="945" width="260" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-19" value="Dừng: ghi log,&lt;br&gt;xóa .tmp,&lt;br&gt;không xuất file" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="960" y="105" width="150" height="674" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-20" value="đọc file .hfc" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-1" target="sm-2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="190.0" y="55" as="sourcePoint" />
+            <mxPoint x="190.0" y="90" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-21" value="thiếu byte hoặc ciphertext khác orig_size" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.1778;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-2" target="sm-10">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="122.004" as="sourcePoint" />
+            <mxPoint x="620" y="122.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-22" value="sai MAGIC, MODE, HEADER_LEN hoặc JSON" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5111;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-2" target="sm-11">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="181.998" as="sourcePoint" />
+            <mxPoint x="620" y="182.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-23" value="VERSION khác 1" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.8444;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-2" target="sm-12">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="241.99200000000002" as="sourcePoint" />
+            <mxPoint x="620" y="242.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-24" value="chữ ký sai" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-3" target="sm-13">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="362.0" as="sourcePoint" />
+            <mxPoint x="620" y="362.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-25" value="msg_id đã nhận" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-4" target="sm-14">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="462.0" as="sourcePoint" />
+            <mxPoint x="620" y="462.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-26" value="không có rec_id" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-5" target="sm-15">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="562.0" as="sourcePoint" />
+            <mxPoint x="620" y="562.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-27" value="không mở được enc_dek" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-6" target="sm-16">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="662.0" as="sourcePoint" />
+            <mxPoint x="620" y="662.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-28" value="InvalidTag" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-7" target="sm-17">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="762.0" as="sourcePoint" />
+            <mxPoint x="620" y="762.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-29" value="SHA-256 lệch" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-9" target="sm-18">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="962.0" as="sourcePoint" />
+            <mxPoint x="620" y="962.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-30" value="cấu trúc hợp lệ" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-2" target="sm-3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="190.0" y="270" as="sourcePoint" />
+            <mxPoint x="190.0" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-31" value="chữ ký đúng" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-3" target="sm-4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="190.0" y="384" as="sourcePoint" />
+            <mxPoint x="190.0" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-32" value="gói mới" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-4" target="sm-5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="190.0" y="484" as="sourcePoint" />
+            <mxPoint x="190.0" y="540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-33" value="tìm thấy" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-5" target="sm-6">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="190.0" y="584" as="sourcePoint" />
+            <mxPoint x="190.0" y="640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-34" value="có DEK" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-6" target="sm-7">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="190.0" y="684" as="sourcePoint" />
+            <mxPoint x="190.0" y="740" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-35" value="xác thực đúng" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-7" target="sm-8">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="190.0" y="784" as="sourcePoint" />
+            <mxPoint x="190.0" y="840" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-36" value="xuất file thành công" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-8" target="sm-9">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="190.0" y="884" as="sourcePoint" />
+            <mxPoint x="190.0" y="940" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-37" value="" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.0252;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-10" target="sm-19">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="880" y="122.0" as="sourcePoint" />
+            <mxPoint x="960" y="121.9848" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-38" value="" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.1142;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-11" target="sm-19">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="880" y="182.0" as="sourcePoint" />
+            <mxPoint x="960" y="181.9708" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-39" value="" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.2033;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-12" target="sm-19">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="880" y="242.0" as="sourcePoint" />
+            <mxPoint x="960" y="242.0242" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-40" value="" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.3813;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-13" target="sm-19">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="880" y="362.0" as="sourcePoint" />
+            <mxPoint x="960" y="361.9962" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-41" value="" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5297;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-14" target="sm-19">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="880" y="462.0" as="sourcePoint" />
+            <mxPoint x="960" y="462.01779999999997" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-42" value="" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.678;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-15" target="sm-19">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="880" y="562.0" as="sourcePoint" />
+            <mxPoint x="960" y="561.972" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-43" value="" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.8264;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-16" target="sm-19">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="880" y="662.0" as="sourcePoint" />
+            <mxPoint x="960" y="661.9936" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-44" value="" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.9748;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-17" target="sm-19">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="880" y="762.0" as="sourcePoint" />
+            <mxPoint x="960" y="762.0152" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-45" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="175.0" y="1055" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-46" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1020.0" y="835" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-47" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="735.0" y="1055" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-48" value="SHA-256 khớp" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-9" target="sm-45">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="190.0" y="984" as="sourcePoint" />
+            <mxPoint x="190.0" y="1055" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-49" value="" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-19" target="sm-46">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1035.0" y="779" as="sourcePoint" />
+            <mxPoint x="1035.0" y="835" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sm-50" value="ca kiểm thử thất bại" style="html=1;rounded=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sm-18" target="sm-47">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="750.0" y="979" as="sourcePoint" />
+            <mxPoint x="750.0" y="1055" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
