@@ -1,5 +1,5 @@
 """
-tests/test_positive.py
+test_positive.py
 Kiểm thử các luồng đúng (TC-POS-01 đến TC-POS-04) theo docs/test_plan.md:
 - 1 người nhận & 5 người nhận
 - Cả 2 chế độ: X25519+HKDF-SHA256 và RSA-3072-OAEP-SHA256
