@@ -1,0 +1,55 @@
+stateDiagram-v2
+    direction TB
+
+    state "(1) Kiểm tra cấu trúc gói" as S1
+    state "(2) Xác minh chữ ký Ed25519" as S2
+    state "(3) Kiểm tra phát lại" as S3
+    state "(4a) Tìm người nhận" as S4
+    state "(4b) Mở khóa DEK" as S5
+    state "(5) Giải mã AES-256-GCM" as S6
+    state "(6) Ghi .tmp, đổi tên, lưu msg_id" as S7
+    state "Đối chiếu SHA-256 (khi kiểm thử)" as S8
+
+    state "ERR_TRUNCATED_PACKET" as E_TRUNC
+    state "ERR_INVALID_FORMAT" as E_FMT
+    state "ERR_UNSUPPORTED_VERSION" as E_VER
+    state "ERR_SIGNATURE_INVALID" as E_SIG
+    state "ERR_REPLAY_DETECTED" as E_REPLAY
+    state "ERR_RECIPIENT_NOT_FOUND" as E_REC
+    state "ERR_WRONG_KEY" as E_KEY
+    state "ERR_AUTH_TAG_OR_AAD" as E_GCM
+    state "ERR_HASH_MISMATCH" as E_HASH
+    state "Dừng: ghi log, xóa .tmp, không xuất file" as FAIL
+
+    [*] --> S1 : đọc file .hfc
+    S1 --> E_TRUNC : thiếu byte hoặc ciphertext khác orig_size
+    S1 --> E_FMT : sai MAGIC, MODE, HEADER_LEN hoặc JSON
+    S1 --> E_VER : VERSION khác 1
+    S1 --> S2 : cấu trúc hợp lệ
+    S2 --> E_SIG : chữ ký sai
+    S2 --> S3 : chữ ký đúng
+    S3 --> E_REPLAY : msg_id đã nhận
+    S3 --> S4 : gói mới
+    S4 --> E_REC : không có rec_id
+    S4 --> S5 : tìm thấy
+    S5 --> E_KEY : không mở được enc_dek
+    S5 --> S6 : có DEK
+    S6 --> E_GCM : InvalidTag
+    S6 --> S7 : xác thực đúng
+    S7 --> S8 : xuất file thành công
+    S8 --> E_HASH : SHA-256 lệch
+    S8 --> [*] : SHA-256 khớp
+
+    E_TRUNC --> FAIL
+    E_FMT --> FAIL
+    E_VER --> FAIL
+    E_SIG --> FAIL
+    E_REPLAY --> FAIL
+    E_REC --> FAIL
+    E_KEY --> FAIL
+    E_GCM --> FAIL
+    FAIL --> [*]
+    E_HASH --> [*] : ca kiểm thử thất bại
+
+    classDef err fill:#fde8e8,stroke:#c0392b,color:#7b1c12
+    class E_TRUNC,E_FMT,E_VER,E_SIG,E_REPLAY,E_REC,E_KEY,E_GCM,E_HASH,FAIL err

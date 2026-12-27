@@ -1,0 +1,50 @@
+sequenceDiagram
+    autonumber
+    actor S as Người gửi
+    participant CLI as cli.py
+    participant KX as key_exchange.py
+    participant PKT as packet.py
+    participant AEAD as aead.py
+    participant RP as replay.py
+    actor R as Người nhận
+
+    rect rgb(232, 244, 253)
+    Note over S,AEAD: GỬI (encrypt)
+    S->>CLI: encrypt: file gốc, mode, khóa ký, khóa công khai người nhận
+    CLI->>AEAD: generate_dek(), generate_nonce()
+    AEAD-->>CLI: DEK 32 byte, file_nonce 12 byte
+    Note over CLI: Sinh msg_id (UUIDv4), timestamp
+    CLI->>KX: wrap_dek_x25519() hoặc wrap_dek_rsa()
+    KX-->>CLI: recipients[] (và eph_pub nếu dùng X25519)
+    CLI->>PKT: build_header_bytes()
+    PKT-->>CLI: header_bytes = 12 byte đầu + Header JSON
+    CLI->>AEAD: encrypt_payload(DEK, nonce, plaintext, aad=header_bytes)
+    AEAD-->>CLI: ciphertext, tag
+    CLI->>KX: sign_packet(header_bytes, ciphertext, tag)
+    Note right of KX: Ed25519 ký lên SHA-256(header_bytes + ciphertext + tag)
+    KX-->>CLI: signature 64 byte
+    CLI->>PKT: pack_packet()
+    PKT-->>CLI: nội dung file .hfc
+    CLI-->>S: file .hfc
+    end
+
+    S->>R: Gửi file .hfc qua kênh không tin cậy
+
+    rect rgb(235, 247, 236)
+    Note over CLI,R: NHẬN (decrypt), lỗi ở bước nào dừng ngay ở bước đó
+    R->>CLI: decrypt: file .hfc, khóa riêng, khóa xác minh người gửi
+    CLI->>PKT: (1) unpack_packet()
+    PKT-->>CLI: header, ciphertext, tag, signature
+    CLI->>KX: (2) verify_packet()
+    KX-->>CLI: chữ ký hợp lệ
+    CLI->>RP: (3) is_replayed(sender_id, msg_id)
+    RP-->>CLI: chưa từng nhận
+    Note over CLI: (4) Tìm rec_id trong recipients
+    CLI->>KX: unwrap_dek_x25519() hoặc unwrap_dek_rsa()
+    KX-->>CLI: DEK
+    CLI->>AEAD: (5) decrypt_payload(DEK, nonce, ciphertext, tag, aad=header_bytes)
+    AEAD-->>CLI: plaintext
+    Note over CLI: (6) Ghi out.tmp rồi đổi tên thành out
+    CLI->>RP: record(sender_id, msg_id)
+    CLI-->>R: file gốc
+    end
