@@ -179,3 +179,25 @@ Kiểm tra lần lượt đúng 6 bước dưới đây. **Hễ lỗi ở bướ
 
 * **TV2 (`keys.py`, `key_exchange.py`, `cli.py`):** trả ra mảng `recipients` đúng tên 4 trường (`rec_id`, `rec_fpr`, `wrap_nonce`, `enc_dek`), ký đúng công thức ở Mục 2.3 và ghép lệnh `decrypt` đúng thứ tự 6 bước ở Mục 3.
 * **TV3 (`errors.py`, `replay.py`, `logger.py`, `tests/`):** tạo `src/errors.py` đủ 9 mã lỗi ở Mục 4, chặn trùng theo `(sender_id, msg_id)`, và dựa vào vị trí 5 phần ở Mục 1–2 để viết test tấn công (sửa Header, lật 1 bit bản mã, cắt đuôi file, sửa chữ ký).
+
+---
+
+## 6. Ràng buộc kiểm tra trên Header (`src/packet.py`)
+
+`build_header_bytes` và `unpack_packet` cùng áp dụng các ràng buộc sau. Vi phạm → `ERR_INVALID_FORMAT`.
+
+| Trường | Ràng buộc |
+| :--- | :--- |
+| Header JSON | Là một object và có đủ 8 trường ở Mục 2.2 |
+| `sender_id`, `msg_id`, `orig_filename` | Chuỗi khác rỗng |
+| `timestamp`, `orig_size` | Số nguyên không âm |
+| `file_nonce` | base64 của đúng 12 byte |
+| `eph_pub` | `MODE = 1`: base64 của đúng 32 byte; `MODE = 2`: `null` |
+| `recipients` | Từ 1 đến 50 mục, mỗi mục có đúng 4 trường, `rec_id` không trùng nhau |
+| `rec_fpr` | 64 ký tự hex chữ thường |
+| `enc_dek` | base64 của 48 byte (`MODE = 1`) hoặc 384 byte (`MODE = 2`) |
+| `wrap_nonce` | `MODE = 1`: base64 của 12 byte; `MODE = 2`: `null` |
+
+## 7. Sơ đồ
+
+Sơ đồ tuần tự gửi/nhận và máy trạng thái: [diagrams/README.md](diagrams/README.md).

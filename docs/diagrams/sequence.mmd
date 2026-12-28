@@ -20,7 +20,7 @@ sequenceDiagram
     PKT-->>CLI: header_bytes = 12 byte đầu + Header JSON
     CLI->>AEAD: encrypt_payload(DEK, nonce, plaintext, aad=header_bytes)
     AEAD-->>CLI: ciphertext, tag
-    CLI->>KX: sign_packet(header_bytes, ciphertext, tag)
+    CLI->>KX: sign_packet(ed_priv, header_bytes, ciphertext, tag)
     Note right of KX: Ed25519 ký lên SHA-256(header_bytes + ciphertext + tag)
     KX-->>CLI: signature 64 byte
     CLI->>PKT: pack_packet()
