@@ -1,0 +1,23 @@
+=== OPENSSL CROSS-CHECK LOG (DE TAI 17 - HYBRID FILE CRYPTO) ===
+OpenSSL Version : OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)
+Python Version  : 3.14.7
+
+[1] Kiem tra OpenSSL doc truc tiep 3 loai khoa cong khai PEM:
+  - bob_x25519_pub.pem: OK (X25519 Public-Key:)
+  - bob_rsa_pub.pem: OK (Public-Key: (3072 bit))
+  - alice_ed25519_pub.pem: OK (ED25519 Public-Key:)
+
+[2] Doi chieu Fingerprint SHA-256 (CLI vs OpenSSL):
+  - CLI fingerprint     : 5b7c5b1c464e03f62c5524d04d4139e0e1e96ddc1df47a59d291e5ef162f8fe3
+  - OpenSSL DER SHA-256 : 5b7c5b1c464e03f62c5524d04d4139e0e1e96ddc1df47a59d291e5ef162f8fe3
+  - Ket qua             : KHOP 100%
+
+[3] Kiem tra cheo RSA-3072-OAEP-SHA256 (OpenSSL <-> Python):
+  - OpenSSL encrypt (384B) -> Python unwrap_dek_rsa : KHOP 100%
+  - Python wrap_dek_rsa (384B) -> OpenSSL decrypt  : KHOP 100%
+
+[4] Doi chieu SHA-256 tep goc va tep giai ma qua CLI (x25519 & rsa):
+  - Mode x25519: packet=66074B | SHA-256=5e78730dec7f329a... (KHOP 100%)
+  - Mode rsa   : packet=66466B | SHA-256=5e78730dec7f329a... (KHOP 100%)
+
+KET LUAN: TAT CA 4 HANG MUC KIEM TRA CHEO VOI OPENSSL DEU DAT 100%.
